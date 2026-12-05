@@ -1,13 +1,13 @@
 # One container for the hosted demo: FastAPI (+ MCP subprocess) on 8000 inside the
 # container, and Next.js on $PORT proxying /api/* to it. Only Next.js is public.
 
-FROM node:20.19-bookworm-slim AS web
+FROM oven/bun:1 AS web
 WORKDIR /web
-COPY webapp/package.json webapp/package-lock.json ./
-RUN npm ci --omit=optional --no-audit --no-fund
+COPY webapp/package.json webapp/bun.lock ./
+RUN bun install --frozen-lockfile
 COPY webapp/ ./
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN npm run build && npm prune --omit=dev
+RUN bun run build && bun install --frozen-lockfile --production
 
 FROM python:3.12.14-slim-bookworm
 COPY --from=ghcr.io/astral-sh/uv:0.12.18 /uv /usr/local/bin/uv

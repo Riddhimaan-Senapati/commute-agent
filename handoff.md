@@ -59,6 +59,6 @@ uv sync
 uv run python -m commute_agent.check_offline   # prints "offline ready" once data/ is built
 docker/otp/run.sh serve                         # optional: live transit on :8080
 COMMUTE_OTP_URL=http://localhost:8080/otp/gtfs/v1 uv run python -m commute_agent.api   # http://127.0.0.1:8000/
-cd webapp && npm install && npm run build && npm run start   # http://127.0.0.1:3000/
-npm run test:demo                               # Playwright end-to-end, starts both servers
+cd webapp && bun install && bun run build && bun run start   # http://127.0.0.1:3000/
+bun run test:demo                               # Playwright end-to-end, starts both servers
 ```
