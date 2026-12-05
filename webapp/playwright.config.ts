@@ -23,7 +23,7 @@ export default defineConfig({
       reuseExistingServer: false,
     },
     {
-      command: "npm run build && npm run start",
+      command: "bun run build && bun run start",
       url: "http://127.0.0.1:3000/",
       timeout: 180_000,
       reuseExistingServer: false,

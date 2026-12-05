@@ -101,14 +101,14 @@ Open <http://127.0.0.1:8000/>.
 
 ### Next.js demo page
 
-`webapp/` is a single map-first page for live demos. It talks to the same API and needs Node.js 20 or later.
+`webapp/` is a single map-first page for live demos. It talks to the same API and needs Bun 1.4 or later.
 
 ```sh
 cd webapp
-npm install        # once, needs network
-npm run build
-npm run start      # http://127.0.0.1:3000/, keep the API running on port 8000
-npm run test:demo  # optional: Playwright drives the demo end to end (starts both servers)
+bun install        # once, needs network
+bun run build
+bun run start      # http://127.0.0.1:3000/, keep the API running on port 8000
+bun run test:demo  # optional: Playwright drives the demo end to end (starts both servers)
 ```
 
 It plans Fields Corner to Downtown Crossing on load and draws the selected route on a street map, with the other options muted. Under All trade-offs, a heading counts the Pareto routes out of all candidates, and a greyed "Not on the frontier" list shows each dropped candidate with the route that beats it. A time-against-CO₂ chart above the route list plots every candidate: solid frontier dots select their route, and grey hollow dots are the dropped ones. Use the From and To boxes (MBTA stations, Bluebikes docks, showcase places, or `lat,lon`) or the demo trip chips. Pick what matters with Fastest, Lowest CO₂, Safest, Least disrupted, or All trade-offs; a single objective shows only that route. The switch "Simulate Red Line suspension" applies the synthetic alert. The "Step-free" switch asks OTP for wheelchair-accessible transit and flags MBTA elevator closures at stations a transit leg uses. "Ask the agent" opens the chat.

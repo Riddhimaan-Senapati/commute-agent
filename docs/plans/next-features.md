@@ -7,8 +7,8 @@ External docs checked with Context7: OpenTripPlanner 2 `planConnection` (`/opent
 ## Rules for every feature
 
 - Match the surrounding code: comment density, naming, Pydantic models in `models.py`, MCP tools in `mcp_server.py`, zod schemas in `webapp/lib/api.ts`.
-- Lint with `uv run ruff check commute_agent tests eval` and `uv run ruff format`, test with `uv run pytest -q`, and type-check with `cd webapp && npm ci && npm run typecheck`.
-- Don't run `npm run test:demo` or start the full API. Several agents run at once, so ports and memory would clash. The integrator runs the end-to-end test after merging.
+- Lint with `uv run ruff check commute_agent tests eval` and `uv run ruff format`, test with `uv run pytest -q`, and type-check with `cd webapp && bun install --frozen-lockfile && bun run typecheck`.
+- Don't run `bun run test:demo` or start the full API. Several agents run at once, so ports and memory would clash. The integrator runs the end-to-end test after merging.
 - No invented numbers. Every factor, speed, or score needs a source recorded next to it, the way `data/emission_factors.yaml` does. If no source can be found, use an obviously marked placeholder and say so in the report.
 - The agent never sees data it shouldn't quote. Anything added to `PlanResult` for the UI only is stripped in `_agent_view`.
 - Update `.kiro/specs/pareto-commute-agent/design.md` and `README.md` where behavior changes.
@@ -83,7 +83,7 @@ External docs checked with Context7: OpenTripPlanner 2 `planConnection` (`/opent
 
 ## Order of merging
 
-Merge 4, 2, 1, 3, 6, 7, 8, 5, then 9 and 10 last, because 9 and 10 touch data builds. After each merge, run lint, pytest and typecheck. After all merges, run `npm run test:demo` once.
+Merge 4, 2, 1, 3, 6, 7, 8, 5, then 9 and 10 last, because 9 and 10 touch data builds. After each merge, run lint, pytest and typecheck. After all merges, run `bun run test:demo` once.
 
 ## Not in this plan
 
